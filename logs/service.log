@@ -1,0 +1,245 @@
+2026-06-28 21:49:17,453 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 21:49:17,454 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 21:49:17,454 - preprocessing - INFO - Loading training data...
+2026-06-28 21:49:19,080 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 21:49:28,828 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 21:49:28,828 - __main__ - INFO - Service initialized
+2026-06-28 21:50:28,595 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 21:50:28,596 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 21:50:28,596 - preprocessing - INFO - Loading training data...
+2026-06-28 21:50:30,024 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 21:50:39,064 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 21:50:39,064 - __main__ - INFO - Service initialized
+2026-06-28 21:50:39,066 - __main__ - INFO - File observer started
+2026-06-28 21:56:59,783 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 21:56:59,783 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 21:56:59,784 - preprocessing - INFO - Loading training data...
+2026-06-28 21:57:01,291 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 21:57:10,838 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 21:57:10,839 - __main__ - INFO - Service initialized
+2026-06-28 21:57:10,840 - __main__ - INFO - File observer started
+2026-06-28 22:03:08,544 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:03:08,544 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:03:08,545 - preprocessing - INFO - Loading training data...
+2026-06-28 22:03:09,973 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:03:19,021 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:03:19,022 - __main__ - INFO - Service initialized
+2026-06-28 22:03:19,023 - __main__ - INFO - File observer started
+2026-06-28 22:04:01,629 - __main__ - INFO - Processing file: input/test.csv
+2026-06-28 22:04:01,630 - __main__ - ERROR - Error processing file input/test.csv: No columns to parse from file
+Traceback (most recent call last):
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/app/app.py", line 36, in process_single_file
+    input_df = pd.read_csv(file_path).drop(columns=['name_1', 'name_2', 'street', 'post_code'])
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+2026-06-28 22:05:36,948 - __main__ - INFO - Service stopped by user
+2026-06-28 22:06:11,383 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:06:11,383 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:06:11,383 - preprocessing - INFO - Loading training data...
+2026-06-28 22:06:12,869 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:06:21,687 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:06:21,687 - __main__ - INFO - Service initialized
+2026-06-28 22:06:21,688 - __main__ - INFO - File observer started
+2026-06-28 22:07:07,444 - __main__ - INFO - Processing file: input/test.csv
+2026-06-28 22:07:07,449 - __main__ - INFO - Starting preprocessing
+2026-06-28 22:07:07,810 - preprocessing - INFO - Categorical merging completed. Output shape: (723, 13)
+2026-06-28 22:07:07,811 - __main__ - ERROR - Error processing file input/test.csv: time data "2019-04-13 " doesn't match format "%Y-%m-%d %H:%M", at position 722. You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+Traceback (most recent call last):
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/app/app.py", line 39, in process_single_file
+    processed_df = run_preproc(self.train, input_df)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/src/preprocessing.py", line 107, in run_preproc
+    input_df = add_time_features(input_df)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/src/preprocessing.py", line 15, in add_time_features
+    df['transaction_time'] = pd.to_datetime(df['transaction_time'])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/tools/datetimes.py", line 1067, in to_datetime
+    values = convert_listlike(arg._values, format)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/tools/datetimes.py", line 433, in _convert_listlike_datetimes
+    return _array_strptime_with_fallback(arg, name, utc, format, exact, errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/tools/datetimes.py", line 467, in _array_strptime_with_fallback
+    result, tz_out = array_strptime(arg, fmt, exact=exact, errors=errors, utc=utc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strptime.pyx", line 501, in pandas._libs.tslibs.strptime.array_strptime
+  File "strptime.pyx", line 451, in pandas._libs.tslibs.strptime.array_strptime
+  File "strptime.pyx", line 583, in pandas._libs.tslibs.strptime._parse_with_format
+ValueError: time data "2019-04-13 " doesn't match format "%Y-%m-%d %H:%M", at position 722. You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-06-28 22:07:56,356 - __main__ - INFO - Service stopped by user
+2026-06-28 22:09:33,221 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:09:33,222 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:09:33,222 - preprocessing - INFO - Loading training data...
+2026-06-28 22:09:34,791 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:09:44,073 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:09:44,073 - __main__ - INFO - Service initialized
+2026-06-28 22:09:44,074 - __main__ - INFO - File observer started
+2026-06-28 22:10:07,675 - __main__ - INFO - Service stopped by user
+2026-06-28 22:10:35,002 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:10:35,002 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:10:35,002 - preprocessing - INFO - Loading training data...
+2026-06-28 22:10:36,544 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:10:45,903 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:10:45,903 - __main__ - INFO - Service initialized
+2026-06-28 22:10:45,905 - __main__ - INFO - File observer started
+2026-06-28 22:10:54,892 - __main__ - INFO - Processing file: input/test.csv
+2026-06-28 22:10:54,893 - __main__ - ERROR - Error processing file input/test.csv: No columns to parse from file
+Traceback (most recent call last):
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/app/app.py", line 36, in process_single_file
+    input_df = pd.read_csv(file_path).drop(columns=['name_1', 'name_2', 'street', 'post_code'])
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+2026-06-28 22:11:20,035 - __main__ - INFO - Service stopped by user
+2026-06-28 22:13:21,709 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:13:21,709 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:13:21,709 - preprocessing - INFO - Loading training data...
+2026-06-28 22:13:21,713 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:13:31,007 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:13:31,008 - __main__ - INFO - Service initialized
+2026-06-28 22:13:31,009 - __main__ - INFO - File observer started
+2026-06-28 22:13:38,722 - __main__ - INFO - Processing file: input/test.csv
+2026-06-28 22:13:38,723 - __main__ - ERROR - Error processing file input/test.csv: No columns to parse from file
+Traceback (most recent call last):
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/app/app.py", line 36, in process_single_file
+    input_df = pd.read_csv(file_path, quoting=1).drop(columns=['name_1', 'name_2', 'street', 'post_code'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+2026-06-28 22:16:59,302 - __main__ - INFO - Service stopped by user
+2026-06-28 22:17:18,528 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:17:18,528 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:17:18,528 - preprocessing - INFO - Loading training data...
+2026-06-28 22:17:20,007 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:17:29,427 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:17:29,427 - __main__ - INFO - Service initialized
+2026-06-28 22:17:29,429 - __main__ - INFO - File observer started
+2026-06-28 22:18:06,223 - __main__ - INFO - Service stopped by user
+2026-06-28 22:18:19,572 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:18:19,572 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:18:19,572 - preprocessing - INFO - Loading training data...
+2026-06-28 22:18:20,984 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:18:30,267 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:18:30,268 - __main__ - INFO - Service initialized
+2026-06-28 22:18:30,269 - __main__ - INFO - File observer started
+2026-06-28 22:18:47,302 - __main__ - INFO - Processing file: input/test.csv
+2026-06-28 22:18:47,308 - __main__ - INFO - Starting preprocessing
+2026-06-28 22:18:47,677 - preprocessing - INFO - Categorical merging completed. Output shape: (723, 13)
+2026-06-28 22:18:47,679 - preprocessing - INFO - Added time features. Output shape: (723, 17)
+2026-06-28 22:18:47,823 - __main__ - ERROR - Error processing file input/test.csv: You are trying to merge on object and int32 columns for key 'hour'. If you wish to proceed you should use pd.concat
+Traceback (most recent call last):
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/app/app.py", line 39, in process_single_file
+    processed_df = run_preproc(self.train, input_df)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/src/preprocessing.py", line 124, in run_preproc
+    input_df = input_df.merge(means_tb, how='left', on=col)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/frame.py", line 10832, in merge
+    return merge(
+           ^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/reshape/merge.py", line 170, in merge
+    op = _MergeOperation(
+         ^^^^^^^^^^^^^^^^
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/reshape/merge.py", line 807, in __init__
+    self._maybe_coerce_merge_keys()
+  File "/home/nikita/mts25_mlops_hw1_fraud_detector/venv/lib/python3.12/site-packages/pandas/core/reshape/merge.py", line 1508, in _maybe_coerce_merge_keys
+    raise ValueError(msg)
+ValueError: You are trying to merge on object and int32 columns for key 'hour'. If you wish to proceed you should use pd.concat
+2026-06-28 22:19:18,338 - __main__ - INFO - Service stopped by user
+2026-06-28 22:29:38,562 - __main__ - INFO - Starting ML scoring service...
+2026-06-28 22:29:38,562 - __main__ - INFO - Initializing ProcessingService...
+2026-06-28 22:29:38,562 - preprocessing - INFO - Loading training data...
+2026-06-28 22:29:40,027 - preprocessing - INFO - Raw train data imported. Shape: (786431, 14)
+2026-06-28 22:29:49,444 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 22:29:49,444 - __main__ - INFO - Service initialized
+2026-06-28 22:29:49,445 - __main__ - INFO - File observer started. Watching: input
+2026-06-28 22:36:24,834 - __main__ - INFO - Processing file: test.csv
+2026-06-28 22:36:26,693 - __main__ - INFO - Starting preprocessing
+2026-06-28 22:36:27,424 - preprocessing - INFO - Categorical merging completed. Output shape: (262144, 13)
+2026-06-28 22:36:27,569 - preprocessing - INFO - Added time features. Output shape: (262144, 17)
+2026-06-28 22:36:29,629 - preprocessing - INFO - Categorical mean encoding completed. Output shape: (262144, 28)
+2026-06-28 22:36:32,534 - preprocessing - INFO - Continuous features preprocessing completed. Output shape: (262144, 25)
+2026-06-28 22:36:32,542 - __main__ - INFO - Making prediction
+2026-06-28 22:36:33,287 - scorer - INFO - Prediction complete for file: input/test.csv
+2026-06-28 22:36:33,361 - __main__ - INFO - Predictions saved to: predictions_20260628_223633_test.csv
+2026-06-28 22:36:33,366 - analysis - INFO - Feature importances saved to output/feature_importances.json
+2026-06-28 22:36:34,354 - analysis - INFO - Density plot saved to output/prediction_density.png
+2026-06-28 22:36:34,354 - __main__ - INFO - Additional files generated (feature_importances.json, prediction_density.png)
+2026-06-28 22:36:34,354 - __main__ - INFO - ✓ Processing completed for test.csv
+2026-06-28 23:13:17,334 - __main__ - INFO - Starting service
+2026-06-28 23:13:17,335 - preprocessing - INFO - Loading training data...
+2026-06-28 23:13:28,172 - preprocessing - INFO - Train data processed. Shape: (786431, 21)
+2026-06-28 23:13:28,173 - __main__ - INFO - Service ready
+2026-06-28 23:13:28,173 - __main__ - INFO - Processing test.csv
+2026-06-28 23:13:35,140 - __main__ - INFO - Predictions saved to predictions_20260628_231335_test.csv
+2026-06-28 23:13:35,144 - analysis - INFO - Feature importances saved to output/feature_importances.json
+2026-06-28 23:13:36,087 - analysis - INFO - Density plot saved to output/prediction_density.png
+2026-06-28 23:13:36,087 - __main__ - INFO - ✓ Done test.csv
+2026-06-28 23:13:36,112 - __main__ - INFO - Watching input
+2026-06-28 23:26:01,900 - __main__ - INFO - Processing file: test.csv
+2026-06-28 23:26:04,539 - __main__ - INFO - Starting preprocessing
+2026-06-28 23:26:05,448 - preprocessing - INFO - Categorical merging completed. Output shape: (262144, 13)
+2026-06-28 23:26:05,639 - preprocessing - INFO - Added time features. Output shape: (262144, 17)
+2026-06-28 23:26:07,883 - preprocessing - INFO - Categorical mean encoding completed. Output shape: (262144, 28)
+2026-06-28 23:26:10,760 - preprocessing - INFO - Continuous features preprocessing completed. Output shape: (262144, 25)
+2026-06-28 23:26:10,768 - __main__ - INFO - Making prediction
+2026-06-28 23:26:11,508 - scorer - INFO - Prediction complete for file: input/test.csv
+2026-06-28 23:26:11,606 - __main__ - INFO - Predictions saved to: predictions_20260628_232611_test.csv
+2026-06-28 23:26:11,610 - analysis - INFO - Feature importances saved to output/feature_importances.json
+2026-06-28 23:26:12,424 - analysis - INFO - Density plot saved to output/prediction_density.png
+2026-06-28 23:26:12,424 - __main__ - INFO - Additional files generated (feature_importances.json, prediction_density.png)
+2026-06-28 23:26:12,424 - __main__ - INFO - ✓ Processing completed for test.csv
+2026-06-28 23:27:46,156 - __main__ - INFO - Service stopped by user

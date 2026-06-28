@@ -1,77 +1,79 @@
-import os
-import sys
+import sys, time, logging
+from pathlib import Path
+from datetime import datetime
 import pandas as pd
-import time
-import logging
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
-from datetime import datetime
 
-sys.path.append(os.path.abspath('./src'))
+sys.path.append(str(Path(__file__).parent.parent / 'src'))
 from preprocessing import load_train_data, run_preproc
 from scorer import make_pred
+from analysis import save_top_features, save_density_plot
 
+LOG_DIR = Path('logs')
+LOG_DIR.mkdir(exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('/app/logs/service.log'),
-        logging.StreamHandler()
-    ]
+    handlers=[logging.FileHandler(LOG_DIR / 'service.log'), logging.StreamHandler()]
 )
 logger = logging.getLogger(__name__)
 
-
 class ProcessingService:
     def __init__(self):
-        logger.info('Initializing ProcessingService...')
-        self.input_dir = '/app/input'
-        self.output_dir = '/app/output'
+        self.input_dir = Path('input')
+        self.output_dir = Path('output')
+        self.input_dir.mkdir(exist_ok=True)
+        self.output_dir.mkdir(exist_ok=True)
         self.train = load_train_data()
-        logger.info('Service initialized')
+        logger.info('Service ready')
 
-    def process_single_file(self, file_path):
+    def process(self, file_path):
+        file_path = Path(file_path)
+        logger.info(f'Processing {file_path.name}')
         try:
-            logger.info('Processing file: %s', file_path)
-            input_df = pd.read_csv(file_path).drop(columns=['name_1', 'name_2', 'street', 'post_code'])
+            cols = ['transaction_time', 'merch', 'cat_id', 'amount', 'gender', 'one_city', 'us_state',
+                    'lat', 'lon', 'population_city', 'jobs', 'merchant_lat', 'merchant_lon']
+            dtypes = {c: 'float32' for c in ['amount', 'lat', 'lon', 'population_city', 'merchant_lat', 'merchant_lon']}
+            df = pd.read_csv(file_path, usecols=cols, dtype=dtypes, engine='c')
 
-            logger.info('Starting preprocessing')
-            processed_df = run_preproc(self.train, input_df)
-            
-            logger.info('Making prediction')
-            submission = make_pred(processed_df, file_path)
-            
-            logger.info('Prepraring submission file')
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            output_filename = f"predictions_{timestamp}_{os.path.basename(file_path)}"
-            submission.to_csv(os.path.join(self.output_dir, output_filename), index=False)
-            logger.info('Predictions saved to: %s', output_filename)
+            processed = run_preproc(self.train, df)
+            submission = make_pred(processed, file_path)
 
+            ts = datetime.now().strftime('%Y%m%d_%H%M%S')
+            out_path = self.output_dir / f'predictions_{ts}_{file_path.name}'
+            submission.to_csv(out_path, index=False)
+            logger.info(f'Predictions saved to {out_path.name}')
+
+            save_top_features(self.output_dir, processed.columns.tolist())
+            save_density_plot(self.output_dir, submission['prediction'].values)
+
+            logger.info(f'Done {file_path.name}')
         except Exception as e:
-            logger.error('Error processing file %s: %s', file_path, e, exc_info=True)
-            return
+            logger.error(f'Error in {file_path.name}: {e}', exc_info=True)
 
-
-class FileHandler(FileSystemEventHandler):
+class Handler(FileSystemEventHandler):
     def __init__(self, service):
         self.service = service
-
     def on_created(self, event):
-        if not event.is_directory and event.src_path.endswith(".csv"):
-            logger.debug('New file detected: %s', event.src_path)
-            self.service.process_single_file(event.src_path)
+        if not event.is_directory and event.src_path.endswith('.csv'):
+            self.service.process(event.src_path)
 
-if __name__ == "__main__":
-    logger.info('Starting ML scoring service...')
-    service = ProcessingService()
-    observer = Observer()
-    observer.schedule(FileHandler(service), path=service.input_dir, recursive=False)
-    observer.start()
-    logger.info('File observer started')
+def process_existing(service):
+    for f in service.input_dir.glob('*.csv'):
+        service.process(f)
+
+if __name__ == '__main__':
+    logger.info('Starting service')
+    svc = ProcessingService()
+    process_existing(svc)
+    obs = Observer()
+    obs.schedule(Handler(svc), str(svc.input_dir), recursive=False)
+    obs.start()
+    logger.info(f'Watching {svc.input_dir}')
     try:
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
-        logger.info('Service stopped by user')
-        observer.stop()
-    observer.join()
+        obs.stop()
+    obs.join()
